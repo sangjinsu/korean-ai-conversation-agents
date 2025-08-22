@@ -1,0 +1,241 @@
+# 멀티 에이전트 질문-답변 시뮬레이션 .gitignore
+# ================================================
+
+# Python Core
+# -----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# uv Package Manager (Modern Python Dependency Management)
+# --------------------------------------------------------
+.uv-cache/
+uv.lock
+.uv/
+
+# Virtual Environments
+# -------------------
+.venv/
+.env/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.python-version
+.python-version.local
+
+# Environment Variables & Secrets
+# --------------------------------
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+.env.staging
+*.key
+*.pem
+secrets/
+config/secrets.yml
+api_keys.txt
+openai_key.txt
+
+# LangGraph & LangChain Specific
+# ------------------------------
+models/
+checkpoints/
+*.pkl
+*.joblib
+*.h5
+*.pth
+*.onnx
+*.model
+
+# LangGraph & Workflow Files
+graphs/
+workflows/
+*.graph
+state_snapshots/
+workflow_logs/
+
+# LangChain & AI Logs
+logs/
+runs/
+wandb/
+tensorboard/
+mlruns/
+.wandb/
+conversations/
+chat_logs/
+response_cache/
+agent_outputs/
+llm_cache/
+
+# AI/ML Experiment Tracking
+experiments/
+checkpoints/
+model_artifacts/
+embeddings/
+vector_store/
+
+# Testing & Coverage
+# ------------------
+.tox/
+.nox/
+.coverage
+.pytest_cache/
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+htmlcov/
+.coverage.*
+test-results/
+test_outputs/
+benchmark_results/
+
+# IDE & Editor Files
+# ------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.spyderproject
+.spyproject
+.ropeproject
+
+# Modern Python IDEs
+.theia/
+.fleet/
+cursor/
+*.code-workspace
+
+# OS Specific
+# -----------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+.directory
+
+# Logs & Temporary Files
+# ----------------------
+*.log
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+*~
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Distribution & Packaging
+# ------------------------
+.Python
+pip-wheel-metadata/
+*.whl
+
+# PyInstaller
+# -----------
+*.manifest
+*.spec
+
+# Installer logs
+# --------------
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Additional Python Tools
+# -----------------------
+.ruff_cache/
+.black_cache/
+.isort.cfg
+
+# mypy
+# ----
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+# -----------------
+.pyre/
+
+# pytype static type analyzer
+# ---------------------------
+.pytype/
+
+# Jupyter Notebook
+# ----------------
+.ipynb_checkpoints
+
+# Documentation builds
+# --------------------
+docs/_build/
+site/
+
+# Claude Code (Optional - comment out if tracking is needed)
+# ----------------------------------------------------------
+# .claude/settings.local.json
+# .claude/cache/
+
+# Project Specific
+# ----------------
+repomix-output.xml
+repomix-output-*.xml
+*.repomix
+output/
+temp/
+scratch/
+
+# Database files (if any)
+# -----------------------
+*.db
+*.sqlite
+*.sqlite3
+
+# Archive files
+# -------------
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# Large files that shouldn't be in git
+# ------------------------------------
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.mp3
+*.wav
+*.flac
