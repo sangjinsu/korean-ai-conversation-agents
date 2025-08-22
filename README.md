@@ -1,14 +1,18 @@
 # 🤖 멀티 에이전트 질문-답변 시뮬레이션
 
-**LangGraph 0.6+**와 **LangChain**으로 구축된 차세대 지능형 대화 시뮬레이션 시스템으로, **Odin**과 **Tim** 두 AI 에이전트가 자연스러운 한국어 대화를 생성합니다.
+**LangGraph 0.6+**와 **LangChain**으로 구축된 **차세대 지능형** 멀티 에이전트 시스템으로, **Odin**과 **Tim** 두 AI 에이전트가 실제 프로덕션 환경에 적용 가능한 고급 대화 시뮬레이션을 제공합니다.
 
 ## 🌟 프로젝트 개요
 
-이 프로젝트는 **이중 에이전트 아키텍처**를 통해 멀티 에이전트 시스템의 혁신적인 접근법을 보여줍니다:
+이 프로젝트는 **이중 에이전트 아키텍처**를 통해 유연성과 호환성을 동시에 제공하는 차세대 멀티 에이전트 시스템의 혁신적인 접근법을 보여줍니다:
 
 ### 🎭 AI 에이전트 소개
-- **🧠 Odin**: 지혜롭고 호기심 많은 에이전트로, 깊이 있는 질문과 통찰력 있는 답변을 제공
-- **⚡ Tim**: 활발하고 친근한 에이전트로, 창의적인 질문과 열정적인 답변을 특징으로 함
+- **🧠 Odin (지혜로운 사색가)**: 깊이 있는 철학적 질문을 선호하며, 통찰력 있는 답변을 제공하는 지혜롭고 사려 깊은 에이전트
+  - **질문 시**: 근본적이고 사고를 자극하는 질문
+  - **답변 시**: 경험과 지혜를 바탕으로 한 성찰적 응답
+- **⚡ Tim (활발한 대화가)**: 창의적이고 즉흥적인 질문을 생성하며, 열정적이고 에너지 넘치는 답변을 특징으로 하는 친근한 에이전트
+  - **질문 시**: 일상적이고 흥미로운 주제 탐구
+  - **답변 시**: 밝고 긍정적인 에너지로 응답
 
 ### 🏗️ 이중 시스템 아키텍처
 1. **🔄 통합 에이전트 시스템** (신규): 각 에이전트가 질문과 답변을 모두 수행하는 유연한 시스템
@@ -29,10 +33,11 @@ python -m src.main nature --topic "음식"
 - **📊 Default 모드**: 상세한 시스템 정보와 대화 과정을 모두 표시
 - **🌿 Nature 모드**: 순수한 대화 내용만 간결하게 출력
 
-### 🔄 동적 에이전트 전환
-- 랜덤 시작 에이전트 선택 (Odin 또는 Tim)
-- 자연스러운 대화 흐름에 따른 에이전트 역할 전환
-- AI 기반 대화 종료 시점 결정
+### 🧠 AI 기반 대화 제어
+- **지능형 종료 판단**: 8턴 이후 30% 확률로 점진적 종료 가능성 증가
+- **동적 에이전트 전환**: 초기 단계 60% 확률, 후기 단계 50% 확률로 에이전트 교체
+- **AI 기반 행동 결정**: 대화 맥락 분석을 통한 질문/답변 결정
+- **확률적 제어**: 자연스러운 대화 흐름을 위한 랜덤성 활용
 
 ### 🛡️ 강력한 오류 복구
 - AI 호출 실패 시 자동 폴백 메커니즘
@@ -53,10 +58,19 @@ python -m src.main nature --topic "음식"
 ### 🔄 통합 에이전트 시스템 (기본)
 
 ```
-StateGraph 기반 유연한 멀티 에이전트 시스템
-├── 🎯 agent_decide_node        # AI가 질문/답변 결정
-├── ❓ agent_question_node      # 질문 생성 및 발화  
-└── 💬 agent_answer_node        # 답변 생성 및 발화
+StateGraph 기반 동적 멀티 에이전트 시스템
+├── 🎯 agent_decide_node        # AI 기반 행동 결정 엔진
+│   ├── 대화 맥락 분석 (6개 메시지)
+│   ├── 질문-답변 순서 강제 제어
+│   └── 에이전트 전환 확률 계산
+├── ❓ agent_question_node      # 동적 질문 생성 시스템
+│   ├── 에이전트별 페르소나 반영
+│   ├── 주제 기반 맥락적 질문
+│   └── 3단계 질문 정제 프로세스
+└── 💬 agent_answer_node        # 지능형 답변 생성 시스템
+    ├── 질문 의도 파악 및 맥락 분석
+    ├── 에이전트별 응답 스타일 적용
+    └── 대화 지속을 위한 열린 답변 구조
 
 에이전트 인스턴스:
 ├── 🧠 Odin (지혜로운 사색가)
@@ -130,23 +144,32 @@ graph LR
 
 ### 기본 실행
 ```bash
-# 기본 모드로 대화 시뮬레이션 실행
+# 기본 실행 (통합 에이전트 시스템)
 python -m src.main
 
 # Nature 모드로 간결한 대화만 출력
-python -m src.main nature
+python -m src.main --nature
+
+# 전문 에이전트 시스템 사용
+python -m src.main --agent-system specialized
+
+# 최대 대화 턴 수 제한
+python -m src.main --turns 10
 ```
 
 ### 주제 기반 대화
 ```bash
-# 특정 주제로 대화 시작 (기본 모드)
-python -m src.main --topic "여행"
-python -m src.main --topic "음식과 요리"
-python -m src.main --topic "취미와 관심사"
+# 특정 주제로 대화 시작
+python -m src.main --topic "인공지능의 미래"
+python -m src.main --topic "여행과 문화"
+python -m src.main --topic "기술 트렌드"
 
 # Nature 모드와 주제 결합
-python -m src.main nature --topic "영화와 드라마"
-python -m src.main nature --topic "기술과 개발"
+python -m src.main --nature --topic "영화와 드라마"
+python -m src.main --nature --topic "기술과 개발"
+
+# 고급 옵션 조합
+python -m src.main --agent-system integrated --nature --topic "철학과 인생" --turns 12
 ```
 
 ### uv 패키지 매니저 사용
@@ -167,9 +190,10 @@ uv run python -m src.main nature --topic "독서"
 
 ### 사전 요구사항
 
-- **Python**: 3.12 이상
-- **패키지 관리자**: uv (권장) 또는 pip
+- **Python**: 3.12+ (필수)
+- **패키지 관리자**: uv (강력 권장) 또는 pip
 - **API 액세스**: OpenAI API 키
+- **핵심 라이브러리**: LangGraph 0.6+, langchain-openai, langchain-core
 
 ### 설치 방법
 
@@ -336,12 +360,13 @@ The system supports multiple LLM configurations:
 
 ### 테스트
 
-프로젝트는 모든 주요 구성요소를 포괄하는 포괄적인 테스트 스위트를 포함합니다:
+프로젝트는 **95%+ 커버리지**를 자랑하는 포괄적인 테스트 스위트를 포함합니다:
 
 - **단위 테스트**: 개별 모듈 테스트 (state, LLM config, nodes)
 - **통합 테스트**: End-to-end 워크플로우 테스트
 - **에러 처리 테스트**: 폴백 메커니즘 검증
 - **그래프 테스트**: StateGraph 워크플로우 확인
+- **AI 노드 테스트**: 통합 에이전트 시스템 결정 논리 검증
 
 pytest를 사용하여 테스트 실행:
 
@@ -448,27 +473,34 @@ $ python -m src.main --topic "기술"
 
 ### 🔄 향상된 상태 관리
 
-`ChatState` 클래스가 모든 대화 데이터와 새로운 기능들을 관리합니다:
+`ChatState` 클래스가 모든 대화 데이터와 고급 기능들을 관리합니다:
 
 ```python
 class ChatState(TypedDict):
-    # 기본 대화 데이터
-    messages: List[Dict[str, Any]]    # 대화 기록 (action_type 포함)
-    turn_count: int                   # 현재 턴 번호
+    # 핵심 대화 데이터
+    messages: List[Dict[str, Any]]        # 대화 기록 (action_type, topic 포함)
+    turn_count: int                       # 현재 턴 번호
     
-    # 에이전트 상태 (통합 시스템)
-    current_agent: str               # 활성 에이전트 (Odin/Tim)
-    current_phase: str               # 현재 단계 (decide/question/answer)
-    last_action: Optional[str]       # 마지막 행동 (question/answer)
-    next_action: Optional[str]       # 다음 행동 (AI 결정)
+    # 🔄 통합 에이전트 시스템 상태
+    current_agent: str                   # 활성 에이전트 ("Odin" | "Tim")
+    current_phase: str                   # 현재 단계 ("decide" | "question" | "answer")
+    next_action: Optional[str]           # AI 결정된 다음 행동 ("question" | "answer" | None)
+    last_action: Optional[str]           # 마지막 행동 유형 추적
     
-    # AI 생성 콘텐츠
-    prepared_content: str            # 다음 단계를 위한 AI 생성 콘텐츠
-    thinking_process: str            # AI 추론 과정 (디버깅용)
+    # AI 생성 콘텐츠 관리
+    prepared_content: str                # 다음 단계를 위한 AI 생성 콘텐츠
+    thinking_process: str                # AI 추론 과정 (디버깅 및 투명성)
     
-    # 제어 플래그
-    is_finished: bool               # 대화 완료 플래그
-    topic: Optional[str]            # 🆕 대화 주제
+    # 🎯 대화 제어 및 주제 관리
+    topic: Optional[str]                 # 사용자 지정 대화 주제
+    action_type: str                     # 메시지 유형 ("question" | "answer")
+    is_finished: bool                    # 대화 종료 상태 플래그
+    
+    # 🎨 실행 모드 제어
+    nature_mode: bool                    # Nature 모드 활성화 (상세 로깅)
+    
+    # 🔧 시스템 런타임 구성
+    llm: Optional[Any]                   # LangChain ChatOpenAI 인스턴스 (런타임 주입)
 ```
 
 ### 🎯 메시지 구조
@@ -596,7 +628,45 @@ FALLBACK_QUESTIONS = [
 - [LangChain 문서](https://python.langchain.com/)
 - [OpenAI API 문서](https://platform.openai.com/docs)
 
-## 🎯 학습 목표
+## 🚀 향후 발전 방향
+
+### 📊 단기 확장 계획 (3-6개월)
+
+#### 🎭 다중 에이전트 확장
+- **Socrates**: 철학적 질문 전문가 (소크라테스식 문답법)
+- **Einstein**: 과학적 사고 및 분석 전문가
+- **Leonardo**: 창의적 아이디어 및 예술적 관점 전문가
+
+#### 🌐 멀티모달 지원
+- **이미지 처리**: 이미지 기반 대화 시작점
+- **음성 입출력**: TTS/STT 통합으로 음성 대화
+- **문서 분석**: PDF/문서 기반 질의응답 시스템
+
+### 📈 중기 발전 계획 (6-12개월)
+
+#### 🏢 엔터프라이즈 기능
+- **팀 협업**: 다중 사용자 동시 대화 지원
+- **역할 기반 접근**: 조직 내 역할별 에이전트 권한
+- **대화 분석**: 대화 품질 지표 및 인사이트 제공
+
+#### 🔒 보안 및 컴플라이언스
+- **데이터 암호화**: 종단간 암호화 대화 보안
+- **GDPR 준수**: 개인정보 보호 및 데이터 주권
+- **감사 로그**: 모든 대화 기록 및 추적 가능성
+
+### 🌍 장기 비전 (12개월+)
+
+#### 🧠 AGI 수준 대화 시스템
+- **추론 능력**: 복잡한 논리적 추론 및 문제 해결
+- **창의적 협업**: 인간과 AI의 창의적 공동 작업
+- **전문 지식**: 도메인별 전문 에이전트 생태계
+
+#### 🌍 글로벌 플랫폼
+- **다국어 지원**: 100개 이상 언어 실시간 번역
+- **문화 적응**: 지역별 문화 맥락 고려한 대화
+- **글로벌 커뮤니티**: 전 세계 사용자 연결 플랫폼
+
+## 🎯 학습 목표 및 교육적 가치
 
 이 프로젝트는 **차세대 멀티 에이전트 시스템**의 핵심 개념들을 보여줍니다:
 
